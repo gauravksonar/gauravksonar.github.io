@@ -237,6 +237,7 @@ if (motion) {
 
   // Opening
   gsap.from(split($('h1'), true), { yPercent: 115, rotate: 9, duration: 1.1, ease: 'power4.out', stagger: 0.028, delay: 0.5 });
+  gsap.from('.portrait', { y: 40, scale: 0.94, autoAlpha: 0, duration: 1, ease: 'power3.out', delay: 0.5 });
   gsap.from('.hero-side > *', { y: 30, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, delay: 0.9 });
   gsap.from('.dock', { y: 110, duration: 0.9, ease: 'back.out(1.4)', delay: 1.2, clearProps: 'transform' });
   gsap.to('h1 .l1', { xPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gaurav Sonar · AI Lead Frontend Engineer">
 <meta property="og:description" content="4+ years building PeopleBlox, an AI-driven capability assurance platform, with React, Next.js and TypeScript.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="assets/ClashDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
@@ -23,10 +23,7 @@
 <div class="progress" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="#top">
-    <svg viewBox="12 10 40 44" width="26" height="28" aria-hidden="true"><path d="M32 12 51 22 32 32 13 22z" class="f1"/><path d="M13 25 30 34v18L13 43z" class="f2"/><path d="M51 25 34 34v18l17-9z" class="f3"/></svg>
-    Gaurav Sonar
-  </a>
+  <a class="brand" href="#top">Gaurav Sonar</a>
   <p id="clock">Pune, India</p>
 </header>
 
@@ -42,6 +39,7 @@
 <main id="main">
 
 <section class="hero" id="top" data-mood="ink" data-shape="name">
+  <div class="name-spot" aria-hidden="true"></div>
   <h1><span class="l1">AI Lead</span> <span class="l2">Frontend Engineer</span></h1>
   <div class="hero-side">
     <p class="lead">I lead the frontend of PeopleBlox, an AI-driven capability assurance platform, and build the APIs behind it.</p>
@@ -50,6 +48,7 @@
       <a class="btn" href="#projects">See the work</a>
     </div>
   </div>
+  <div class="portrait"><img src="assets/gaurav-sonar.jpg" width="400" height="400" alt="Gaurav Sonar, smiling, in a plum blazer and glasses" fetchpriority="high"></div>
 </section>
 
 <section class="statement" data-mood="ink" data-shape="wave">
@@ -206,6 +205,7 @@
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/vendor/matter.min.js" defer></script>
+<script src="js/portrait.js" defer></script>
 <script src="js/blocks.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>

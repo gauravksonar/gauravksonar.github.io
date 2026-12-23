@@ -9,6 +9,7 @@ const start = async () => {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); }
   catch { canvas.remove(); return; } // no WebGL: the page still works, just without the blocks
+  if (window.PORTRAIT) document.documentElement.classList.add('cubed'); // hides the photo: cubes draw it instead
   await Promise.race([document.fonts.load('700 40px "Clash Display"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
 
   const N = innerWidth < 700 ? 620 : 1000;
@@ -42,7 +43,7 @@ const start = async () => {
   let W = 30, H = 19, wide = true;
 
   // Letters: sample the glyphs on a small grid, two blocks deep; spare blocks float around as dust
-  const letters = (text, cx, cy, maxW, maxH, rows) => {
+  const letters = (text, cx, cy, maxW, maxH, rows, spread) => {
     const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
     c.width = rows * (text.length * 1.5 + 2); c.height = rows * 2;
     ctx.font = `700 ${rows * 1.36}px "Clash Display", sans-serif`; ctx.textBaseline = 'middle';
@@ -56,6 +57,7 @@ const start = async () => {
     for (let d = 0; d < 2; d++) cells.forEach(([x, y]) => slots.push([cx + (x - midX) * u, cy + (y - midY) * u, (0.5 - d) * u, u * (wide ? 0.95 : 0.9), 0, starts.filter((s) => s <= x).length - 1]));
     return (i) => {
       if (i < slots.length) return slots[i];
+      if (spread) return [(seed[i][0] - 0.5) * W * 1.3, (seed[i][1] - 0.5) * H * 1.3, -4 - seed[i][2] * 9, i - slots.length < 60 ? 0.12 + seed[i][3] * 0.3 : 0, 1];
       const s = seed[i], a = s[0] * TAU, r = size * (0.75 + s[1] * 0.9);
       return [cx + Math.cos(a) * r * 1.2, cy + Math.sin(a) * r * 0.8, -3 - s[2] * 9, i - slots.length < 60 ? 0.12 + s[3] * 0.3 : 0, 1];
     };
@@ -63,16 +65,22 @@ const start = async () => {
 
   // phones: the name is drawn from hand-made 5 by 7 letters, so its cubes are as big as the screen allows
   const glyphs = { G: '01110 10001 10000 10111 10001 10001 01110', A: '01110 10001 10001 11111 10001 10001 10001', U: '10001 10001 10001 10001 10001 10001 01110', R: '11110 10001 10001 11110 10100 10010 10001', V: '10001 10001 10001 10001 10001 01010 00100' };
-  const smallName = (text, cy) => {
-    const u = (W * 0.92) / (text.length * 6 - 1), slots = [];
+  const smallName = (text, cx, cy, maxW) => {
+    const u = maxW / (text.length * 6 - 1), slots = [];
     for (let d = 0; d < 3; d++) [...text].forEach((ch, n) => glyphs[ch].split(' ').forEach((row, y) => [...row].forEach((on, x) => {
-      if (+on) slots.push([(n * 6 + x - (text.length * 6 - 2) / 2) * u, cy + (3 - y) * u, -d * u, u * 0.92, 0, n]);
+      if (+on) slots.push([cx + (n * 6 + x - (text.length * 6 - 2) / 2) * u, cy + (3 - y) * u, -d * u, u * 0.92, 0, n]);
     })));
     return (i) => slots[i] || [(seed[i][0] - 0.5) * W * 1.5, cy + (seed[i][1] > 0.5 ? 2.6 + (seed[i][1] - 0.5) * 12 : -2.4 - seed[i][1] * 5), -8 - seed[i][2] * 6, i % 6 ? 0 : 0.12 + seed[i][3] * 0.2, 1];
   };
 
+  // the name fills the empty .name-spot box in the hero, so the page layout decides where it goes
+  const spot = (box = '.name-spot') => {
+    const r = document.querySelector(box).getBoundingClientRect(), tall = canvas.clientHeight || innerHeight, across = canvas.clientWidth || innerWidth;
+    return [((r.left + r.width / 2) / across - 0.5) * W, (0.5 - (r.top + scrollY + r.height / 2) / tall) * H, (r.width / across) * W, (r.height / tall) * H];
+  };
+
   const shapes = {
-    name: () => wide ? letters('GAURAV', 0, H * 0.07, W * 0.88, H * 0.5, 14) : smallName('GAURAV', H * 0.12),
+    name: () => { const [x, y, w, h] = spot(); return wide ? letters('GAURAV', x, y, w, h, 14, true) : smallName('GAURAV', x, y, w); },
     wave: () => { const cols = Math.ceil(Math.sqrt(N * 1.9)), rows = Math.ceil(N / cols), g = (W * 1.5) / cols; return (i) => [((i % cols) - cols / 2) * g, -H * 0.42, 4 - Math.floor(i / cols) * g * 1.15 + rows * 0.2, g * 0.72]; },
     ring: () => (i) => { const s = seed[i], a = (i / N) * TAU * 3, r = (wide ? 1.08 : 1.3) + s[0] * 0.28; return [Math.cos(a) * W * 0.5 * r, Math.sin(a) * H * 0.52 * r, -4 - s[1] * 5, 0.25 + s[2] * 0.75, 1]; },
     helix: () => (i) => { const strand = i % 2, t = i / N, s = seed[i], a = t * TAU * 2.6 + strand * Math.PI, r = wide ? 2.7 : 2.2, rung = i % 11 < 2 ? s[1] * 2 - 1 : 1; return [(wide ? W * 0.37 : W * 0.32) + Math.cos(a) * r * rung + (s[0] - 0.5) * 0.7, (t - 0.5) * H * 1.35, Math.sin(a) * r * rung - 2 + (s[2] - 0.5) * 0.7, 0.36 + s[3] * 0.3]; },
@@ -112,6 +120,47 @@ const start = async () => {
     });
   };
   const touch = matchMedia('(hover: none)').matches;
+
+  // Portrait: its own set of small cubes. It scrolls with the hero and flies apart on the way to the next section
+  const face = window.PORTRAIT && (() => {
+    const { grid, cubes } = window.PORTRAIT, count = cubes.length / 6, at = (i, k, n = 2) => parseInt(cubes.substr(i * 6 + k, n), 16);
+    const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0 }), count);
+    blocks.frustumCulled = false; group.add(blocks);
+    const c = new THREE.Color(), home = new Float32Array(count * 3), shove = new Float32Array(count * 2);
+    for (let i = 0; i < count; i++) {
+      blocks.setColorAt(i, c.set([PALE, BLUE, '#9aa8ff'][at(i, 5, 1)]));
+      home.set([at(i, 0) - grid / 2 + 0.5, grid / 2 - at(i, 2) - 0.5, at(i, 4, 1) / 15], i * 3); // column, row, and size: bigger cubes read as brighter
+    }
+    let cx = 0, cy = 0, u = 1, settled = false;
+    const rnd = (i, k) => { const v = Math.sin((i + 1) * k) * 43758.5453; return v - Math.floor(v); };
+    return {
+      fit() { const [x, y, w] = spot('.portrait'); cx = x; cy = y; u = w / grid; settled = false; },
+      draw(gone, intro, age) {
+        blocks.visible = gone < 1; if (!blocks.visible) return;
+        const up = (scrollY / (canvas.clientHeight || innerHeight)) * H; blocks.position.y = up;
+        const quietNow = gone === 0 && intro > 1.6 && pointer.x === 99 && age > 1.6;
+        if (quietNow && settled) return; // nothing is moving, so leave the cubes alone
+        let moving = false;
+        for (let i = 0; i < count; i++) {
+          const a = rnd(i, 12.9898), b = rnd(i, 78.233), d = rnd(i, 37.719);
+          const out = smooth(gone * 1.6 - a * 0.6), come = still ? 1 : 1 - (1 - smooth(intro * 1.1 - 0.15 - a * 0.5)) ** 2, away = 1 - come;
+          let x = cx + home[i * 3] * u, y = cy + home[i * 3 + 1] * u, z = u * 0.6;
+          const dx = x - pointer.x, dy = y + up - pointer.y, r = Math.hypot(dx, dy) || 1;
+          let force = still ? 0 : Math.max(0, 1 - r / 2) * 0.7;
+          if (age < 1.6 && !still) { const bx = x - burst.x, by = y + up - burst.y; force += Math.exp(-((Math.hypot(bx, by) - age * 16) ** 2) / 4) * 1.6 * (1 - age / 1.6); }
+          shove[i * 2] += ((dx / r) * force - shove[i * 2]) * 0.12; shove[i * 2 + 1] += ((dy / r) * force - shove[i * 2 + 1]) * 0.12;
+          const px = shove[i * 2], py = shove[i * 2 + 1], p = Math.hypot(px, py); if (p > 0.002) moving = true;
+          x += px + (a - 0.5) * 14 * out + (b - 0.5) * 34 * away; y += py + (b - 0.5) * 12 * out + (d - 0.5) * 26 * away; z += p * 1.4 + d * 6 * out + (d * 20 - 6) * away;
+          const spin = p * 1.2 + out * 5 + away * 6, size = u * 0.96 * home[i * 3 + 2] * (1 - out) * come;
+          eul.set(spin * (a - 0.3), spin * (b + 0.2), spin * (d - 0.5));
+          m.compose(P.set(x, y, z), q.setFromEuler(eul), SC.setScalar(size));
+          blocks.setMatrixAt(i, m);
+        }
+        blocks.instanceMatrix.needsUpdate = true; settled = quietNow && !moving;
+      },
+    };
+  })();
+
   let sizedFor = 0, detail = touch ? 2.5 : 1.6;
   // section positions are measured when the page changes height, not on every frame
   let tops = [];
@@ -125,7 +174,7 @@ const start = async () => {
     camera.aspect = innerWidth / tall; camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, detail)); renderer.setSize(innerWidth, tall, false);
     H = 2 * 30 * Math.tan((35 * Math.PI) / 360); W = H * camera.aspect; wide = innerWidth > 900;
-    build(); measure();
+    build(); measure(); if (face) face.fit();
   };
 
   let born = 0, T = 0, last = 0;
@@ -214,6 +263,7 @@ const start = async () => {
       color.setRGB(A.col[c] + (B.col[c] - A.col[c]) * h, A.col[c + 1] + (B.col[c + 1] - A.col[c + 1]) * h, A.col[c + 2] + (B.col[c + 2] - A.col[c + 2]) * h);
       mesh.setColorAt(i, color);
     }
+    if (face) face.draw(Math.min(1, T < 0.002 ? 0 : T), intro, age);
     mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
     if (!still) { group.rotation.y += (pointer.nx * 0.13 - group.rotation.y) * 0.05; group.rotation.x += (-pointer.ny * 0.09 + swing * 0.3 - group.rotation.x) * 0.05; }
     renderer.render(scene, camera);
