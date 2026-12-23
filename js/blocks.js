@@ -8,8 +8,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const start = async () => {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); }
-  catch { canvas.remove(); return; } // no WebGL: the page still works, just without the blocks
-  if (window.PORTRAIT) document.documentElement.classList.add('cubed'); // hides the photo: cubes draw it instead
+  catch { canvas.remove(); document.documentElement.classList.remove('cubed'); return; } // no WebGL: the page still works, just without the blocks
+  if (!window.PORTRAIT) document.documentElement.classList.remove('cubed');
   await Promise.race([document.fonts.load('700 40px "Clash Display"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
 
   const N = innerWidth < 700 ? 620 : 1000;
@@ -274,5 +274,5 @@ const start = async () => {
   if (still) { const once = () => requestAnimationFrame(draw); addEventListener('scroll', once, { passive: true }); addEventListener('resize', once); once(); }
   else { const loop = (ms) => { if (!document.hidden) draw(ms); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 };
-if (canvas && window.THREE) start();
+if (canvas && window.THREE) start(); else document.documentElement.classList.remove('cubed');
 }

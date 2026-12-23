@@ -80,8 +80,8 @@ main>section{padding-inline:var(--gut)}
 /* empty on purpose: blocks.js draws GAURAV over this box */
 .name-spot{grid-area:name;align-self:end;aspect-ratio:5/1;margin-bottom:clamp(20px,4svh,44px)}
 .portrait{grid-area:photo;align-self:center;aspect-ratio:1;border-radius:28px;overflow:hidden}
-.portrait img{display:block;width:100%;height:100%;object-fit:cover}
-.cubed .portrait img{opacity:0} /* the cubes draw the portrait here; the photo shows when there is no WebGL */
+.portrait img{display:block;width:100%;height:100%;object-fit:contain}
+.cubed .portrait img{opacity:0} /* the cubes draw the portrait here; the still sketch shows when there is no WebGL */
 h1{grid-area:role;font-size:clamp(32px,min(4.2vw,8svh),64px);line-height:1.08;letter-spacing:-.02em;font-weight:500}
 h1 .l1,h1 .l2{display:block;white-space:nowrap}
 .hero-side{grid-area:side;max-width:440px;margin-top:20px}
