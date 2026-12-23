@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Sonar · AI Lead Frontend Engineer</title>
+<meta name="description" content="Gaurav Sonar is an AI Lead Frontend Engineer in Pune, India, building PeopleBlox with React, Next.js, TypeScript, Node.js and PostgreSQL.">
+<meta name="author" content="Gaurav Sonar">
+<meta name="theme-color" content="#0c0e1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gaurav Sonar · AI Lead Frontend Engineer">
+<meta property="og:description" content="4+ years building PeopleBlox, an AI-driven capability assurance platform, with React, Next.js and TypeScript.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/ClashDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Gaurav Sonar","jobTitle":"AI Lead Frontend Engineer","worksFor":{"@type":"Organization","name":"PeopleBlox","url":"https://peopleblox.io"},"address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"sameAs":["https://github.com/gauravlitmusblox","https://www.linkedin.com/in/gaurav-k-sonar/"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <svg viewBox="12 10 40 44" width="26" height="28" aria-hidden="true"><path d="M32 12 51 22 32 32 13 22z" class="f1"/><path d="M13 25 30 34v18L13 43z" class="f2"/><path d="M51 25 34 34v18l17-9z" class="f3"/></svg>
+    Gaurav Sonar
+  </a>
+  <p id="clock">Pune, India</p>
+</header>
+
+<nav class="dock" data-skin="ink" aria-label="Main">
+  <span class="marker" aria-hidden="true"></span>
+  <a href="#top">Home</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main id="main">
+
+<section class="hero" id="top" data-mood="ink" data-shape="name">
+  <h1><span class="l1">AI Lead</span> <span class="l2">Frontend Engineer</span></h1>
+  <div class="hero-side">
+    <p class="lead">I lead the frontend of PeopleBlox, an AI-driven capability assurance platform, and build the APIs behind it.</p>
+    <div class="actions">
+      <a class="btn primary" href="assets/Gaurav-Sonar-Resume.pdf" download>Download resume</a>
+      <a class="btn" href="#projects">See the work</a>
+    </div>
+  </div>
+</section>
+
+<section class="statement" data-mood="ink" data-shape="wave">
+  <p>More than four years on one product. Three frontends led. One IEEE paper. I like owning a feature all the way through, from the SQL query to the last frame of the animation.</p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="strip"><span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span></div></div>
+
+<section class="projects" id="projects" data-mood="paper" data-shape="ring">
+  <h2 class="giant">Selected work</h2>
+
+  <article class="work"><div class="sheet" data-skin="snow">
+    <div class="about-work">
+      <h3>Capability Studio</h3>
+      <p>The module where organisations design their competency framework: which competencies each role needs, and at what level. I built it and own it, from the React interface to the PostgreSQL queries underneath.</p>
+      <p class="stack">React, Next.js, TypeScript, Material UI, Redux Toolkit, Prisma, PostgreSQL</p>
+    </div>
+    <div class="demo" id="studio">
+      <div class="tabs" id="roles" role="group" aria-label="Role"></div>
+      <div id="rows"></div>
+      <div class="score"><strong id="ready">0%</strong><div><p>Role readiness</p><div class="bar"><b id="readybar"></b></div><p id="gap" aria-live="polite"></p></div></div>
+      <p class="note">Try it: click a level to change what the role requires. Made-up data, not the product itself.</p>
+    </div>
+  </div></article>
+
+  <article class="work"><div class="sheet" data-skin="sun">
+    <div class="about-work">
+      <h3>PeopleBlox platform</h3>
+      <p>PeopleBlox turns workforce readiness, skill gaps and talent risk into evidence people can act on. I lead the frontend for the main app and SurveyBot, and design the services that feed them.</p>
+      <p class="stack">React, Next.js, TypeScript, Node.js, Express, Prisma</p>
+    </div>
+    <div class="flow">
+      <div><h4>Interface</h4><p>Main app, Capability Studio and SurveyBot, with shared state in Redux Toolkit</p></div>
+      <i aria-hidden="true"></i>
+      <div><h4>Services</h4><p>RESTful web services in Express and Prisma</p></div>
+      <i aria-hidden="true"></i>
+      <div><h4>Data</h4><p>PostgreSQL, with raw SQL where complex reporting needs the speed</p></div>
+    </div>
+  </div></article>
+
+  <article class="work"><div class="sheet" data-skin="cobalt">
+    <div class="about-work">
+      <h3>One website, four audiences</h3>
+      <p>I built and launched the PeopleBlox website on my own, in Next.js and TypeScript. The same home page has to work for everyone who reads it, people and machines alike.</p>
+      <div class="readers" id="readers" role="group" aria-label="View the page as">
+          <button type="button" data-view="visitor" aria-pressed="true">Visitor <span>Animation</span></button>
+          <button type="button" data-view="reader" aria-pressed="false">Screen reader <span>Accessibility</span></button>
+          <button type="button" data-view="search" aria-pressed="false">Search engine <span>SEO</span></button>
+          <button type="button" data-view="team" aria-pressed="false">The team <span>Analytics and forms</span></button>
+        </div>
+      <a class="textlink" href="https://peopleblox.io" target="_blank" rel="noopener" data-cursor="Open">Open peopleblox.io ↗</a>
+    </div>
+    <div class="lens-view" id="views">
+        <div data-view="visitor">
+          <p class="caption">Sees a promise, one word landing at a time</p>
+          <p class="promise"><span>Your</span> <span>strategy</span> <span>is</span> <span>only</span> <span>as</span> <span>strong</span> <span>as</span> <span>your</span> <span class="hot">Capabilities</span></p>
+        </div>
+        <div data-view="reader" hidden>
+          <p class="caption">Hears a clear order, with every control named</p>
+          <ol class="lines">
+            <li><b>banner</b></li>
+            <li><b>link</b> PeopleBlox</li>
+            <li><b>button</b> Platform</li>
+            <li><b>link</b> Book a Demo</li>
+            <li><b>main</b></li>
+            <li class="hot"><b>heading 1</b> Your strategy is only as strong as your Capabilities</li>
+            <li><b>button</b> Get Started</li>
+            <li><b>button</b> Watch the video</li>
+          </ol>
+        </div>
+        <div data-view="search" hidden>
+          <p class="caption">Finds a title, a summary and data it can trust</p>
+          <div class="result"><small>https://peopleblox.io</small><strong>PeopleBlox | Capability Assurance Platform</strong><p>See workforce readiness, capability gaps and succession risk in one platform. Turn HR data into evidence-based action for CEOs and CHROs.</p></div>
+          <ul class="checks"><li>Canonical URL</li><li>XML sitemap</li><li>Structured data</li><li>Social share card</li></ul>
+        </div>
+        <div data-view="team" hidden>
+          <p class="caption">Learns what worked, and who got in touch</p>
+          <ol class="steps"><li>Page viewed</li><li>Demo button clicked</li><li>Form filled in</li><li class="hot">Enquiry stored</li></ol>
+          <p class="note">An example journey, not real visitor data.</p>
+        </div>
+      </div>
+  </div></article>
+
+  <article class="work"><div class="sheet" data-skin="ink">
+    <div class="about-work">
+      <h3>Multi-facial attendance</h3>
+      <p>A Java desktop app that marks attendance by recognising several faces at once, published with IEEE. Haar cascades find the faces; local binary patterns tell them apart.</p>
+      <p class="stack">Java, OpenCV, MySQL, NetBeans</p>
+      <a class="textlink" href="https://ieeexplore.ieee.org/document/10392248" target="_blank" rel="noopener" data-cursor="Read">Read the IEEE paper ↗</a>
+    </div>
+    <div class="lbp">
+      <div class="pixels" id="pixels"></div>
+      <div class="lbp-out"><p>Pattern</p><code id="bits"></code><strong id="code"></strong></div>
+      <p class="note">Each neighbour as bright as the centre, or brighter, gives 1; darker gives 0. Clockwise from the top left, eight bits describe the texture. Click a pixel to change it.</p>
+    </div>
+  </div></article>
+</section>
+
+<section class="ai" id="ai" data-mood="ink" data-shape="helix">
+  <h2 class="giant">AI speeds it up. I sign it off.</h2>
+  <div class="ai-row"><h3>Generate</h3><p>AI-assisted code generation takes a feature from an idea to a working first draft sooner.</p></div>
+  <div class="ai-row"><h3>Refactor</h3><p>Assistants help untangle older code and narrow down the cause of a bug.</p></div>
+  <div class="ai-row"><h3>Review</h3><p>Code still goes through review, the same as anything written by hand.</p></div>
+</section>
+
+<section class="career" id="experience" data-mood="cobalt" data-shape="stairs">
+  <div class="track">
+    <h2 class="giant">Every year, a step up</h2>
+    <div class="job"><time>2019</time><h3>Summer Trainee</h3><p>Oracle, Nashik<br>Apr – Jun 2019</p></div>
+    <div class="job"><time>2020</time><h3>Software Intern</h3><p>Kaikotech, Nashik<br>Jun 2020 – Jan 2021</p><p>Web design and development with HTML, CSS, PHP and MySQL.</p></div>
+    <div class="job"><time>2022</time><h3>Software Engineer Intern</h3><p>PeopleBlox, Pune<br>Sep 2022 – Jul 2023</p><p>Interface design, frontend features and API integration. Awarded Best Intern.</p></div>
+    <div class="job"><time>2023</time><h3>Software Engineer</h3><p>PeopleBlox, Pune<br>Jul 2023 – May 2024</p><p>Product features across React frontends, REST services and third-party integrations.</p></div>
+    <div class="job"><time>Now</time><h3>Senior Software Engineer</h3><p>PeopleBlox, Pune<br>May 2024 – present</p><p>Leading the frontend and a cross-functional team: technical direction, sprints, code reviews, interviews and onboarding.</p></div>
+  </div>
+</section>
+
+<section class="about" id="about" data-mood="paper" data-shape="globe">
+  <h2 class="giant">Intern to lead, on one product</h2>
+  <div class="bio">
+    <p class="lead">I joined PeopleBlox as an intern in 2022 and stayed to lead its frontend. I'm often the person connecting developers, testers, designers and leadership.</p>
+    <p>B.Tech in Computer Engineering, VIIT Pune, 9.56/10 CGPA<br>Diploma in Computer Technology, K. K. Wagh Polytechnic, 94.51%</p>
+  </div>
+  <ul class="pit" aria-label="Skills" data-cursor="Throw"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux Toolkit</li><li>Material UI</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>MySQL</li><li>REST APIs</li><li>HTML</li><li>CSS</li><li>Vite</li><li>Bootstrap</li><li>Java</li><li>SQL</li><li>C++</li><li>Git</li><li>GitHub</li><li>Cursor</li><li>Postman</li><li>Agile / Scrum</li></ul>
+</section>
+
+<section class="contact" id="contact" data-mood="coral" data-shape="hello">
+  <h2 class="giant">Let's build something</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="lead">Tell me about the role or the product, and I'll get back to you.</p>
+      <ul class="links">
+        <li><a href="mailto:gauravsonar8180@gmail.com">gauravsonar8180@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/gaurav-k-sonar/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/gauravlitmusblox" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+    <div class="sheet-form" data-skin="ink">
+    <form id="form">
+      <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+      <button class="btn primary">Write the email</button>
+      <p class="note" id="status" role="status">Opens your email app with the message filled in.</p>
+    </form>
+    </div>
+  </div>
+  <footer class="foot"><span>© <span id="year">2026</span> Gaurav Sonar</span><a href="#top">Back to top ↑</a></footer>
+</section>
+
+</main>
+
+<script src="js/vendor/three.min.js" defer></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/vendor/matter.min.js" defer></script>
+<script src="js/blocks.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
